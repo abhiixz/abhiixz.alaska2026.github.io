@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Alaska · June–July 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine:#1a3a2a;--pine2:#234d38;--teal:#0f766e;--teal-lt:#ccfbf1;
+  --amber:#b45309;--amber-lt:#fef3c7;--sand:#faf7f2;--cream:#fff9f4;
+  --white:#ffffff;--ink:#1c2b1e;--body:#3d4f42;--muted:#6b7c6e;
+  --border:#d6e4d8;--warn-bg:#fff7ed;--warn:#c2410c;--warn-bd:#fed7aa;
+  --info-bg:#f0fdf4;--info:#15803d;--info-bd:#bbf7d0;
+  --card-shadow:0 1px 3px rgba(26,58,42,.07),0 4px 16px rgba(26,58,42,.05);
+  --card-shadow-hover:0 4px 12px rgba(26,58,42,.1),0 12px 32px rgba(26,58,42,.08);
+  --radius:12px;--radius-sm:7px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:'Outfit',sans-serif;font-weight:300;background:var(--sand);color:var(--body);line-height:1.65;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.hero{background:var(--pine);color:white;padding:56px 28px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 20% 50%,rgba(15,118,110,.35) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 80% 30%,rgba(180,83,9,.15) 0%,transparent 60%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.15);padding:5px 14px;border-radius:30px;margin-bottom:20px}
+.hero h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,8vw,84px);line-height:1.0;letter-spacing:-.03em;margin-bottom:10px;position:relative}
+.hero h1 em{font-style:italic;font-weight:300;color:#6ee7b7}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hero-pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);padding:6px 14px;border-radius:30px;font-size:12px;font-weight:400;display:flex;align-items:center;gap:6px}
+.hero-wave{position:absolute;bottom:-1px;left:0;width:100%;height:32px;background:var(--sand);clip-path:ellipse(55% 100% at 50% 100%)}
+.alerts-bar{max-width:900px;margin:28px auto 0;padding:0 20px;display:flex;flex-direction:column;gap:8px}
+.alert{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);font-size:13px;line-height:1.5;animation:slideIn .3s ease both}
+.alert-warn{background:var(--warn-bg);border:1px solid var(--warn-bd);color:#7c2d12}
+.alert-info{background:var(--info-bg);border:1px solid var(--info-bd);color:#14532d}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.alert b{font-weight:600}
+.alert a{text-decoration:underline;cursor:pointer}
+.alert-close{margin-left:auto;cursor:pointer;opacity:.5;font-size:16px;flex-shrink:0;background:none;border:none;color:inherit;padding:0 0 0 8px;line-height:1}
+.alert-close:hover{opacity:1}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:0;max-width:1100px;margin:36px auto 60px;padding:0 20px;align-items:start}
+.sidebar{position:sticky;top:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;margin-right:28px}
+.sidebar-title{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:14px 16px 10px;border-bottom:1px solid var(--border)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border-left:3px solid transparent;transition:all .15s;border-bottom:1px solid #f0f5f1;font-size:12.5px;color:var(--muted)}
+.nav-item:last-child{border-bottom:none}
+.nav-item:hover{background:var(--sand);color:var(--pine)}
+.nav-item.active{border-left-color:var(--teal);background:var(--teal-lt);color:var(--teal);font-weight:500}
+.nav-num{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--muted);min-width:22px;transition:color .15s}
+.nav-item.active .nav-num{color:var(--teal)}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;margin-left:auto;transition:background .15s}
+.nav-item.active .nav-dot{background:var(--teal)}
+.nav-item.has-booking .nav-dot{background:var(--amber)}
+.sidebar-stays{border-top:1px solid var(--border);padding:12px 16px}
+.sidebar-stays .sh{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.stay-mini{font-size:11.5px;color:var(--body);margin-bottom:7px;line-height:1.4}
+.stay-mini strong{font-weight:600;color:var(--pine);display:block;font-size:12px}
+.stay-mini a{color:var(--teal);text-decoration:underline;font-size:11px}
+.main{display:flex;flex-direction:column;gap:24px}
+.day-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;transition:box-shadow .2s;scroll-margin-top:24px}
+.day-card:hover{box-shadow:var(--card-shadow-hover)}
+.day-head{background:var(--pine);color:white;padding:20px 24px;display:flex;align-items:center;gap:18px;position:relative}
+.day-head::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent)}
+.day-num{font-family:'Fraunces',serif;font-size:48px;font-weight:700;line-height:1;color:rgba(255,255,255,.22);min-width:52px;text-align:center}
+.day-meta{flex:1}
+.day-date{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:3px}
+.day-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;line-height:1.2;color:white;margin-bottom:6px}
+.day-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10.5px;padding:2px 9px;border-radius:20px;font-weight:400}
+.tag-teal{background:rgba(15,118,110,.3);color:#6ee7b7}
+.tag-amber{background:rgba(180,83,9,.3);color:#fcd34d}
+.tag-white{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.depart-banner{display:flex;align-items:center;background:var(--teal-lt);border-bottom:1px solid #a7f3d0;padding:10px 24px;gap:0}
+.depart-time-box{min-width:80px}
+.depart-label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-family:'JetBrains Mono',monospace}
+.depart-time{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--teal);line-height:1.1}
+.depart-divider{width:1px;height:36px;background:#a7f3d0;margin:0 16px}
+.depart-note{font-size:12.5px;color:#065f46}
+.timeline{padding:16px 24px;display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:72px 1fr;gap:0 0;padding:10px 0;border-bottom:1px solid #f0f5f1;position:relative}
+.tl-item:last-child{border-bottom:none}
+.tl-item::before{content:'';position:absolute;left:72px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);font-weight:500;padding-top:3px;line-height:1.3;text-align:right;padding-right:0}
+.tl-body{padding-left:16px}
+.tl-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:2px;line-height:1.3}
+.tl-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:12px 24px 6px;display:flex;align-items:center;gap:10px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.booking-card{margin:0 24px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.booking-head{background:#1a3a2a;color:white;padding:9px 14px;display:flex;align-items:center;justify-content:space-between}
+.booking-head-title{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.booking-ref{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#6ee7b7}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;background:#fafbfa}
+.bk-cell{padding:9px 14px;border-bottom:1px solid var(--border);border-right:1px solid var(--border)}
+.bk-cell:nth-child(2n){border-right:none}
+.bk-cell:nth-last-child(-n+2){border-bottom:none}
+.bk-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px;font-family:'JetBrains Mono',monospace}
+.bk-val{font-size:13px;color:var(--ink);font-weight:500}
+.bk-val.warn{color:var(--warn)}
+.bk-val.teal{color:var(--teal);font-family:'JetBrains Mono',monospace}
+.addr-section{padding:0 24px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.addr-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;background:#fafbfa;border-left:3px solid var(--teal)}
+.addr-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:4px}
+.addr-value{font-size:13.5px;color:var(--ink);font-weight:400;margin-bottom:8px;line-height:1.4}
+.map-btns{display:flex;flex-wrap:wrap;gap:6px}
+.map-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;transition:all .15s;text-decoration:none}
+.map-btn-g{background:#e8f4fe;border:1px solid #b3d4f8;color:#1a56db}
+.map-btn-g:hover{background:#d1e8fc}
+.map-btn-a{background:#e6f7f0;border:1px solid #a3e6c8;color:#065f46}
+.map-btn-a:hover{background:#ccf0e0}
+.map-btn-p{background:#f3e8ff;border:1px solid #d8b4fe;color:#7e22ce}
+.map-btn-p:hover{background:#e9d5ff}
+.map-btn-phone{background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn)}
+.map-btn-phone:hover{background:#ffe4cc}
+.copy-btn{background:#f1f5f2;border:1px solid var(--border);color:var(--muted);display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;font-size:11px;cursor:pointer;transition:all .15s;font-family:'Outfit',sans-serif}
+.copy-btn:hover{background:var(--border);color:var(--ink)}
+.copy-btn.copied{background:#d1fae5;border-color:#6ee7b7;color:#065f46}
+.suggest-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 24px;margin-bottom:16px}
+.suggest-item{background:#fafbfa;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+.suggest-item:hover{border-color:#a7f3d0;box-shadow:0 2px 8px rgba(15,118,110,.08)}
+.suggest-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.suggest-detail{font-size:11.5px;color:var(--muted);line-height:1.45}
+.inline-warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--radius-sm);padding:10px 14px;margin:0 24px 12px;font-size:12.5px;color:#7c2d12;line-height:1.5}
+.inline-warn b{font-weight:600;color:var(--warn)}
+.inline-warn a{text-decoration:underline}
+.inline-info{display:flex;gap:10px;align-items:flex-start;background:var(--info-bg);border:1px solid var(--info-bd);border-radius:var(--radius-sm);padding:10px 14px;margin:0 24px 12px;font-size:12.5px;color:#14532d;line-height:1.5}
+.reminder-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden}
+.reminder-head{background:var(--pine);color:white;padding:18px 24px}
+.reminder-head h3{font-family:'Fraunces',serif;font-size:20px;font-weight:600}
+.reminder-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.reminder-group{background:var(--white);padding:16px 20px}
+.reminder-group h4{font-size:12px;font-weight:600;color:var(--pine);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;font-family:'JetBrains Mono',monospace}
+.reminder-group ul{list-style:none}
+.reminder-group li{font-size:12.5px;color:var(--body);padding:4px 0;border-bottom:1px solid #f0f5f1;display:flex;align-items:flex-start;gap:7px;line-height:1.45}
+.reminder-group li:last-child{border-bottom:none}
+.reminder-group li::before{content:'—';color:var(--teal);flex-shrink:0;font-size:11px;margin-top:2px}
+.reminder-group li b{font-weight:600;color:var(--warn)}
+footer{text-align:center;padding:32px 20px;border-top:1px solid var(--border);background:var(--white);color:var(--muted);font-size:12px}
+.f-title{font-family:'Fraunces',serif;font-size:22px;color:var(--pine);margin-bottom:4px}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.day-card{animation:fadeUp .4s ease both}
+.day-card:nth-child(1){animation-delay:.05s}.day-card:nth-child(2){animation-delay:.1s}.day-card:nth-child(3){animation-delay:.15s}.day-card:nth-child(4){animation-delay:.2s}.day-card:nth-child(5){animation-delay:.25s}
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;margin-right:0;margin-bottom:20px}
+  .sidebar-stays{display:none}
+  .nav-items-wrap{display:flex;flex-wrap:wrap;padding:8px;gap:6px}
+  .nav-item{border:1px solid var(--border);border-radius:20px;border-left:none;padding:5px 12px;flex:none}
+  .nav-item.active{border-color:var(--teal)}
+  .nav-dot{display:none}
+  .suggest-grid,.reminder-grid,.booking-grid{grid-template-columns:1fr}
+  .bk-cell:nth-child(2n){border-right:none}
+  .bk-cell:nth-last-child(-n+2){border-bottom:1px solid var(--border)}
+  .bk-cell:last-child{border-bottom:none}
+  .depart-divider{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">5 Travelers · 10 Days · Jun 26 – Jul 5</div>
+  <h1>Wild <em>Alaska</em></h1>
+  <p class="hero-sub">June 26 – July 5, 2026 &nbsp;·&nbsp; SEA → FAI → ANC</p>
+  <div class="hero-pills">
+    <span class="hero-pill">✈️ Delta DL1061 · Jun 26</span>
+    <span class="hero-pill">🏔️ Denali Transit · Jun 27</span>
+    <span class="hero-pill">🐻 Lake Clark Bears · Jun 30</span>
+    <span class="hero-pill">🧊 Matanuska Glacier · Jul 1</span>
+    <span class="hero-pill">🛶 Bear Glacier Kayaking · Jul 2</span>
+    <span class="hero-pill">🎆 4th of July · Anchorage</span>
+  </div>
+  <div class="hero-wave"></div>
+</div>
+
+<div class="alerts-bar">
+  <div class="alert alert-warn">
+    <span class="alert-icon">⚠️</span>
+    <div><b>Balance Due — Alaska Ocean Pros:</b> $1,531.47 remaining. Call <a href="tel:9072997498">907-299-7498</a> to pay before the trip.</div>
+    <button class="alert-close" onclick="this.closest('.alert').remove()">✕</button>
+  </div>
+  <div class="alert alert-warn">
+    <span class="alert-icon">📋</span>
+    <div><b>Action Required — Liquid Adventures Kayaking:</b> Send full <b>names &amp; weights</b> of all 5 guests to <a href="tel:9072245569">907-224-5569</a> before Jul 2.</div>
+    <button class="alert-close" onclick="this.closest('.alert').remove()">✕</button>
+  </div>
+  <div class="alert alert-info">
+    <span class="alert-icon">🎫</span>
+    <div><b>Matanuska Glacier Park gate fee NOT in NOVA price:</b> $55/adult × 5 = <b>$275 extra</b>. Pay at check-in.</div>
+    <button class="alert-close" onclick="this.closest('.alert').remove()">✕</button>
+  </div>
+  <div class="alert alert-info">
+    <span class="alert-icon">🎫</span>
+    <div><b>Denali NPS Entrance Fee:</b> $15/person ($75 for 5) paid at Denali Bus Depot check-in — not included in transit ticket.</div>
+    <button class="alert-close" onclick="this.closest('.alert').remove()">✕</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Navigation</div>
+    <div class="nav-items-wrap" id="navWrap">
+      <div class="nav-item active" onclick="goTo('day26')" id="nav-day26"><span class="nav-num">26</span><span>Arrival · Fairbanks</span><span class="nav-dot"></span></div>
+      <div class="nav-item has-booking" onclick="goTo('day27')" id="nav-day27"><span class="nav-num">27</span><span>Pipeline + Denali</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('day28')" id="nav-day28"><span class="nav-num">28</span><span>Chena Hot Springs</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('day29')" id="nav-day29"><span class="nav-num">29</span><span>Drive to Sterling</span><span class="nav-dot"></span></div>
+      <div class="nav-item has-booking" onclick="goTo('day30')" id="nav-day30"><span class="nav-num">30</span><span>Lake Clark Bears</span><span class="nav-dot"></span></div>
+      <div class="nav-item has-booking" onclick="goTo('day1')" id="nav-day1"><span class="nav-num">1</span><span>Matanuska Glacier</span><span class="nav-dot"></span></div>
+      <div class="nav-item has-booking" onclick="goTo('day2')" id="nav-day2"><span class="nav-num">2</span><span>Kenai Kayaking</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('day3')" id="nav-day3"><span class="nav-num">3</span><span>Hatcher Pass</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('day4')" id="nav-day4"><span class="nav-num">4</span><span>4th of July 🎆</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('day5')" id="nav-day5"><span class="nav-num">5</span><span>Fly Home</span><span class="nav-dot"></span></div>
+      <div class="nav-item" onclick="goTo('reminders')" id="nav-reminders"><span class="nav-num" style="font-size:11px">📝</span><span>Reminders</span><span class="nav-dot"></span></div>
+    </div>
+    <div class="sidebar-stays">
+      <div class="sh">Stays</div>
+      <div class="stay-mini"><strong>Fairbanks</strong>Jun 26–29 · 929 Mushers Rd<br><a href="https://maps.google.com/?q=929+Mushers+Road+Fairbanks+AK+99709" target="_blank">Open in Maps ↗</a></div>
+      <div class="stay-mini"><strong>Sterling</strong>Jun 29–Jul 1 · 35887 Weaver Ln<br><a href="https://maps.google.com/?q=35887+Weaver+Lane+Sterling+AK+99672" target="_blank">Open in Maps ↗</a></div>
+      <div class="stay-mini"><strong>Wasilla</strong>Jul 1–5 · 901 S Serrano Dr<br><a href="https://maps.google.com/?q=901+South+Serrano+Drive+Wasilla+AK+99654" target="_blank">Open in Maps ↗</a></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- JUN 26 -->
+    <div class="day-card" id="day26">
+      <div class="day-head"><div class="day-num">26</div><div class="day-meta"><div class="day-date">Friday · June 26</div><div class="day-title">Arrival in Fairbanks</div><div class="day-tags"><span class="tag tag-teal">✈️ Travel</span><span class="tag tag-white">Check-in</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Arriving</div><div class="depart-time">1:35 PM</div></div><div class="depart-divider"></div><div class="depart-note">Land at FAI · ~25 min to Airbnb · Rest and explore Fairbanks</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">10:40 AM</div><div class="tl-body"><div class="tl-title">✈️ Depart Seattle (SEA)</div><div class="tl-desc">Delta Air Lines DL1061 · Non-stop to Fairbanks (FAI)</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:35 PM</div><div class="tl-body"><div class="tl-title">🛬 Arrive Fairbanks (FAI)</div><div class="tl-desc">Collect bags · Pick up rental car at terminal</div></div></div>
+        <div class="tl-item"><div class="tl-time">~2:15 PM</div><div class="tl-body"><div class="tl-title">🚗 Drive to Airbnb (~25 min)</div><div class="tl-desc">929 Mushers Road, Fairbanks · Check in, settle in</div></div></div>
+        <div class="tl-item"><div class="tl-time">4:00 PM</div><div class="tl-body"><div class="tl-title">🌆 Explore Fairbanks</div><div class="tl-desc">Golden Heart Plaza · Morris Thompson Cultural Center (free) · Downtown walk · Chena River</div></div></div>
+        <div class="tl-item"><div class="tl-time">Late</div><div class="tl-body"><div class="tl-title">🌅 Midnight Sun!</div><div class="tl-desc">Sun doesn't set in late June — golden light all night on the Chena River</div></div></div>
+      </div>
+      <div class="section-label">Address</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🏠 Check-in Address</div><div class="addr-value">929 Mushers Road, Fairbanks, AK 99709</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=929+Mushers+Road+Fairbanks+AK+99709" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=929+Mushers+Road+Fairbanks+AK+99709" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'929 Mushers Road, Fairbanks, AK 99709')">📋 Copy</button></div></div>
+      </div>
+    </div>
+
+    <!-- JUN 27 — DENALI per booking -->
+    <div class="day-card" id="day27">
+      <div class="day-head"><div class="day-num">27</div><div class="day-meta"><div class="day-date">Saturday · June 27</div><div class="day-title">Trans-Alaska Pipeline + Denali East Fork Transit</div><div class="day-tags"><span class="tag tag-teal">🛢️ Pipeline</span><span class="tag tag-amber">🎫 Booked</span><span class="tag tag-white">🏔️ Denali</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">8:00 AM</div></div><div class="depart-divider"></div><div class="depart-note">Morning local sights → leave 2:30 PM for Denali Bus Depot (~2 hrs south on Parks Hwy)</div></div>
+      <div class="inline-warn">⚠️ <div><b>Denali booking confirmed for June 27 per reservation.</b> East Fork Transit departs 5:00 PM. Leave Fairbanks by 2:30 PM. Arrive at depot by 4:40 PM (20 min early required).</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00 AM</div><div class="tl-body"><div class="tl-title">🛢️ Trans-Alaska Pipeline Viewpoint</div><div class="tl-desc">Steese Hwy north, ~10 min from Fairbanks. See the 800-mile pipeline up close. ~45 min.</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:30 AM</div><div class="tl-body"><div class="tl-title">🏛️ University of Alaska Museum of the North</div><div class="tl-desc">World-class Alaska natural history & indigenous art. Stunning architecture. ~1.5 hrs.</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:30 AM</div><div class="tl-body"><div class="tl-title">🌲 Pioneer Park (Alaskaland)</div><div class="tl-desc">Free outdoor heritage park — SS Nenana riverboat, historic buildings, food stalls. ~1 hr.</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:00 PM</div><div class="tl-body"><div class="tl-title">🍽️ Lunch in Fairbanks</div><div class="tl-desc">The Pump House (on the river) or Big Daddy's BBQ</div></div></div>
+        <div class="tl-item"><div class="tl-time">2:30 PM</div><div class="tl-body"><div class="tl-title">🚗 Depart for Denali Bus Depot</div><div class="tl-desc">~2 hrs south on Parks Hwy (AK-3) · Arrive by 4:30 PM</div></div></div>
+        <div class="tl-item"><div class="tl-time">4:40 PM</div><div class="tl-body"><div class="tl-title">📋 Check in at Denali Bus Depot</div><div class="tl-desc">Pay $15/person NPS fee · Bring Res. #3EX5B9 · Arrive 20 min early minimum · Park at Riley Creek Day Use Area</div></div></div>
+        <div class="tl-item"><div class="tl-time">5:00 PM</div><div class="tl-body"><div class="tl-title">🏔️ East Fork Transit Bus Departs</div><div class="tl-desc">Deep into Denali National Park — grizzlies, moose, caribou, sweeping tundra. Returns 9:45 PM.</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:45 PM</div><div class="tl-body"><div class="tl-title">🚗 Drive back to Fairbanks</div><div class="tl-desc">~2 hrs · Midnight sun all the way home</div></div></div>
+      </div>
+      <div class="section-label">Booking Confirmation</div>
+      <div class="booking-card">
+        <div class="booking-head"><span class="booking-head-title">Denali East Fork Transit Bus</span><span class="booking-ref">#3EX5B9</span></div>
+        <div class="booking-grid">
+          <div class="bk-cell"><div class="bk-label">Reservation #</div><div class="bk-val teal">3EX5B9</div></div>
+          <div class="bk-cell"><div class="bk-label">Date & Time</div><div class="bk-val">June 27 · 5:00 – 9:45 PM</div></div>
+          <div class="bk-cell"><div class="bk-label">Activity</div><div class="bk-val">East Fork Transit Bus</div></div>
+          <div class="bk-cell"><div class="bk-label">Guests</div><div class="bk-val">5 Adults</div></div>
+          <div class="bk-cell"><div class="bk-label">Itinerary #</div><div class="bk-val">30002M309</div></div>
+          <div class="bk-cell"><div class="bk-label">Paid</div><div class="bk-val">$167.50</div></div>
+          <div class="bk-cell"><div class="bk-label">NPS Fee (extra) ⚠️</div><div class="bk-val warn">$15/person — pay at depot</div></div>
+          <div class="bk-cell"><div class="bk-label">Booked by</div><div class="bk-val">Sayantan Ghosh</div></div>
+        </div>
+      </div>
+      <div class="section-label" style="margin-top:8px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🚌 Denali Bus Depot (Mile 1, Denali Park Rd)</div><div class="addr-value">Denali National Park Entrance, AK 99755</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Denali+Bus+Depot+Denali+National+Park+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Denali+National+Park+Entrance+AK" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'Denali National Park Entrance, AK 99755')">📋 Copy</button></div></div>
+        <div class="addr-card" style="border-left-color:#d97706"><div class="addr-label">🅿️ Parking — Riley Creek Day Use Area (no overnight at depot)</div><div class="addr-value">Riley Creek Campground, Denali NP</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Riley+Creek+Campground+Denali+National+Park+AK" target="_blank">📍 Google Maps</a></div></div>
+      </div>
+    </div>
+
+    <!-- JUN 28 — CHENA -->
+    <div class="day-card" id="day28">
+      <div class="day-head"><div class="day-num">28</div><div class="day-meta"><div class="day-date">Sunday · June 28</div><div class="day-title">Chena Hot Springs + Midnight Sun + Local Fairbanks</div><div class="day-tags"><span class="tag tag-teal">♨️ Hot Springs</span><span class="tag tag-white">🌅 Midnight Sun</span><span class="tag tag-white">🥾 Hiking</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">7:30 AM</div></div><div class="depart-divider"></div><div class="depart-note">Chena Hot Springs is ~1 hr east — go early for morning steam and fewer crowds</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">7:30 AM</div><div class="tl-body"><div class="tl-title">🚗 Drive to Chena Hot Springs Resort</div><div class="tl-desc">~60 min east on Chena Hot Springs Rd through boreal forest</div></div></div>
+        <div class="tl-item"><div class="tl-time">8:30 AM</div><div class="tl-body"><div class="tl-title">♨️ Chena Hot Springs</div><div class="tl-desc">Natural geothermal springs · Aurora Ice Museum (open year-round — surreal in summer!) · Chena River Nature Trail</div></div></div>
+        <div class="tl-item"><div class="tl-time">10:30 AM</div><div class="tl-body"><div class="tl-title">🥾 Granite Tors Trail (Optional)</div><div class="tl-desc">Volcanic rock formations above treeline. First 3 miles = easy level with incredible views.</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:00 PM</div><div class="tl-body"><div class="tl-title">🚗 Return to Fairbanks (~60 min)</div><div class="tl-desc">Grab lunch in town</div></div></div>
+        <div class="tl-item"><div class="tl-time">3:00 PM</div><div class="tl-body"><div class="tl-title">🦅 Creamer's Field Refuge</div><div class="tl-desc">Easy wildlife trails — sandhill cranes and raptors in summer. Free. Right in Fairbanks.</div></div></div>
+        <div class="tl-item"><div class="tl-time">5:00 PM</div><div class="tl-body"><div class="tl-title">🍺 Dinner — The Pump House</div><div class="tl-desc">Gold rush era building right on the Chena River. Great Alaska atmosphere.</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:00 PM</div><div class="tl-body"><div class="tl-title">🌅 Midnight Sun Viewing</div><div class="tl-desc">Birch Hill Recreation Area · Golden light at midnight · Pack for tomorrow checkout</div></div></div>
+      </div>
+      <div class="section-label">Suggestions</div>
+      <div class="suggest-grid" style="margin-top:4px">
+        <div class="suggest-item"><div class="suggest-name">🧊 Aurora Ice Museum</div><div class="suggest-detail">Year-round ice sculptures at Chena resort. Maintained at -10°F inside — surreal in summer. ~$20.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🌋 Granite Tors Trail</div><div class="suggest-detail">Volcanic spires rising from tundra near Chena. Short easy out-and-back for big views. Free.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🦅 Creamer's Field</div><div class="suggest-detail">Easy urban wildlife refuge. Sandhill cranes, raptors in summer. Free — right in Fairbanks.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🛢️ Pipeline Viewpoint</div><div class="suggest-detail">Touch the actual Trans-Alaska Pipeline on Steese Hwy. Quick but totally iconic.</div></div>
+      </div>
+      <div class="section-label" style="margin-top:4px">Address</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">♨️ Chena Hot Springs Resort</div><div class="addr-value">56.5 Chena Hot Springs Road, Fairbanks, AK 99712</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Chena+Hot+Springs+Resort+Fairbanks+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Chena+Hot+Springs+Resort+AK" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'56.5 Chena Hot Springs Road, Fairbanks, AK 99712')">📋 Copy</button></div></div>
+      </div>
+    </div>
+
+    <!-- JUN 29 -->
+    <div class="day-card" id="day29">
+      <div class="day-head"><div class="day-num">29</div><div class="day-meta"><div class="day-date">Monday · June 29</div><div class="day-title">Checkout Fairbanks → Drive to Sterling</div><div class="day-tags"><span class="tag tag-teal">🚗 Drive Day</span><span class="tag tag-white">~5.5 hrs</span><span class="tag tag-white">Check-in Sterling</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">8:30 AM</div></div><div class="depart-divider"></div><div class="depart-note">Sterling ~5.5 hrs south · Parks Hwy → Anchorage → Sterling Hwy. Scenic Alaska Range drive.</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:30 AM</div><div class="tl-body"><div class="tl-title">🚗 Depart Fairbanks</div><div class="tl-desc">South on Parks Hwy (AK-3) through the Alaska Range toward Anchorage</div></div></div>
+        <div class="tl-item"><div class="tl-time">10:30 AM</div><div class="tl-body"><div class="tl-title">📸 Denali Vista Pullout (if clear)</div><div class="tl-desc">Denali peak may be visible from Parks Hwy — quick photo stop</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:30 PM</div><div class="tl-body"><div class="tl-title">🍽️ Lunch in Palmer</div><div class="tl-desc">Colony Kitchen (Palmer) for homestyle Alaska food — great stop on the drive</div></div></div>
+        <div class="tl-item"><div class="tl-time">2:00 PM</div><div class="tl-body"><div class="tl-title">🚗 Continue to Sterling via Sterling Hwy</div><div class="tl-desc">Stunning drive along turquoise glacial rivers past Kenai Lake</div></div></div>
+        <div class="tl-item"><div class="tl-time">~3:30 PM</div><div class="tl-body"><div class="tl-title">🏠 Check in at Sterling</div><div class="tl-desc">35887 Weaver Lane, Sterling, AK 99672</div></div></div>
+        <div class="tl-item"><div class="tl-time">Evening</div><div class="tl-body"><div class="tl-title">🎣 Kenai River Overlook</div><div class="tl-desc">The famous Kenai River is steps away — stroll to see milky glacial water and fishers</div></div></div>
+      </div>
+      <div class="section-label">Address</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🏠 Sterling Airbnb</div><div class="addr-value">35887 Weaver Lane, Sterling, AK 99672</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=35887+Weaver+Lane+Sterling+AK+99672" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=35887+Weaver+Lane+Sterling+AK+99672" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'35887 Weaver Lane, Sterling, AK 99672')">📋 Copy</button></div></div>
+      </div>
+    </div>
+
+    <!-- JUN 30 -->
+    <div class="day-card" id="day30">
+      <div class="day-head"><div class="day-num">30</div><div class="day-meta"><div class="day-date">Tuesday · June 30</div><div class="day-title">Homer → Lake Clark National Park Bear Viewing</div><div class="day-tags"><span class="tag tag-amber">🎫 Booked</span><span class="tag tag-teal">🐻 Bears</span><span class="tag tag-white">⛵ Joker · 8 Hrs</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">11:00 AM</div></div><div class="depart-divider"></div><div class="depart-note">Homer is ~1.5 hrs from Sterling · Board vessel "Joker" at 1:15 PM · Departs 1:30 PM</div></div>
+      <div class="inline-warn">⚠️ <div><b>Balance Due: $1,531.47.</b> Call <a href="tel:9072997498">907-299-7498</a> to pay Alaska Ocean Pros before the trip.</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">11:00 AM</div><div class="tl-body"><div class="tl-title">🚗 Depart Sterling → Homer</div><div class="tl-desc">~1.5 hrs south on Sterling Hwy through Kenai Peninsula mountains</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-body"><div class="tl-title">🍽️ Lunch at Homer Spit</div><div class="tl-desc">Captain Pattie's Fish House or Finn's Pizza right on the spit</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:15 PM</div><div class="tl-body"><div class="tl-title">⛵ Board vessel "Joker" — Slip D21</div><div class="tl-desc">Drive past Salty Dog Saloon → Ramp 1 → Left at bottom → Right to D float → Joker = 5th slip on left. Do not board until permitted.</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:30 PM</div><div class="tl-body"><div class="tl-title">🐻 Full Day Bear Viewing Departs</div><div class="tl-desc">Alaska Ocean Pros · Chinitna Bay, Lake Clark NP · Brown bears on the beach. Dress warm, bring food & drinks for 8 hrs. Private bathroom on board.</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:30 PM</div><div class="tl-body"><div class="tl-title">🔁 Return to Homer · Drive to Sterling</div><div class="tl-desc">~1.5 hrs drive · Arrive Sterling ~11 PM</div></div></div>
+      </div>
+      <div class="section-label">Booking Confirmation</div>
+      <div class="booking-card">
+        <div class="booking-head"><span class="booking-head-title">Alaska Ocean Pros · Bear Viewing</span><span class="booking-ref">#348242454</span></div>
+        <div class="booking-grid">
+          <div class="bk-cell"><div class="bk-label">Booking #</div><div class="bk-val teal">348242454</div></div>
+          <div class="bk-cell"><div class="bk-label">Date & Time</div><div class="bk-val">Jun 30 · 1:30 PM – 9:30 PM</div></div>
+          <div class="bk-cell"><div class="bk-label">Vessel</div><div class="bk-val">Joker (Slip D21)</div></div>
+          <div class="bk-cell"><div class="bk-label">Guests</div><div class="bk-val">5 People</div></div>
+          <div class="bk-cell"><div class="bk-label">Total</div><div class="bk-val">$3,233.34</div></div>
+          <div class="bk-cell"><div class="bk-label">Paid</div><div class="bk-val">$1,701.87</div></div>
+          <div class="bk-cell"><div class="bk-label">Balance Due ⚠️</div><div class="bk-val warn">$1,531.47</div></div>
+          <div class="bk-cell"><div class="bk-label">Contact</div><div class="bk-val"><a href="tel:9072997498" class="map-btn map-btn-phone" style="display:inline-flex;margin-top:2px">📞 907-299-7498</a></div></div>
+        </div>
+      </div>
+      <div class="section-label" style="margin-top:8px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">⛵ Meeting Point — Slip D21 (Joker), Homer Harbor</div><div class="addr-value">Homer Spit, Homer, AK 99603 · Ramp 1 → Left at bottom → Right to D float → 5th slip on left</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Homer+Harbor+Homer+Spit+AK+99603" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Homer+Harbor+Homer+Spit+AK" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'Homer Spit, Homer, AK 99603')">📋 Copy</button></div></div>
+        <div class="addr-card" style="border-left-color:#d97706"><div class="addr-label">🅿️ South Harbor Parking Lot, Homer ($10/day)</div><div class="addr-value">Half a block from the boat · Do NOT park in short-term spots</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=South+Harbor+Parking+Lot+Homer+AK" target="_blank">📍 Google Maps</a></div></div>
+      </div>
+    </div>
+
+    <!-- JUL 1 -->
+    <div class="day-card" id="day1">
+      <div class="day-head"><div class="day-num">1</div><div class="day-meta"><div class="day-date">Wednesday · July 1</div><div class="day-title">Matanuska Glacier Guided Tour → Check in Wasilla</div><div class="day-tags"><span class="tag tag-amber">🎫 Booked</span><span class="tag tag-teal">🧊 Glacier Walk</span><span class="tag tag-white">Check-in Wasilla</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">9:00 AM</div></div><div class="depart-divider"></div><div class="depart-note">Checkout Sterling · ~3 hr drive via Anchorage + Glenn Hwy · Tour check-in 2:15 PM</div></div>
+      <div class="inline-warn">⚠️ <div><b>Glacier Park gate fee NOT in NOVA price:</b> $55/adult × 5 = $275. Pay at check-in. Sign liability waivers on arrival. Arrive 15 min early. <b>NO drones on glacier.</b></div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:00 AM</div><div class="tl-body"><div class="tl-title">🧳 Checkout Sterling</div><div class="tl-desc">Gear: long pants, ankle boots (loaners available), rain gear, gloves, warm hat, sunglasses, snacks & water</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:00 AM</div><div class="tl-body"><div class="tl-title">🚗 Drive to Glacier View via Anchorage + Glenn Hwy</div><div class="tl-desc">Sterling Hwy → Anchorage → Glenn Hwy east through Palmer, Sutton, Chickaloon → Mile 96.5 Hicks Creek Bridge (~3 hrs). Watch for construction delays!</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-body"><div class="tl-title">🍽️ Lunch near Palmer</div><div class="tl-desc">Vagabond Blues café or Valley Kitchen — keep it quick</div></div></div>
+        <div class="tl-item"><div class="tl-time">2:15 PM</div><div class="tl-body"><div class="tl-title">📋 Arrive NOVA Hicks Creek Office</div><div class="tl-desc">Left at Trailhead Rd at Mile 96.5 Hicks Creek Bridge, then left under bridge to NOVA office. Sign waivers. Pay $55/adult Glacier Park fee.</div></div></div>
+        <div class="tl-item"><div class="tl-time">2:30 PM</div><div class="tl-body"><div class="tl-title">🧊 Matanuska Glacier Tour Begins</div><div class="tl-desc">NOVA Alaska Guides · Order #RFAPNBE · Walk on glacier with crampons, explore ice caves. ~3 hrs on ice.</div></div></div>
+        <div class="tl-item"><div class="tl-time">~5:30 PM</div><div class="tl-body"><div class="tl-title">🚗 Drive to Wasilla (~1.5 hrs)</div><div class="tl-desc">West on Glenn Hwy</div></div></div>
+        <div class="tl-item"><div class="tl-time">~7:00 PM</div><div class="tl-body"><div class="tl-title">🏠 Check in at Wasilla</div><div class="tl-desc">901 South Serrano Drive, Wasilla, AK 99654 — home base for 4 nights</div></div></div>
+      </div>
+      <div class="section-label">Booking Confirmation</div>
+      <div class="booking-card">
+        <div class="booking-head"><span class="booking-head-title">NOVA Alaska Guides · Matanuska Glacier Tour</span><span class="booking-ref">RFAPNBE</span></div>
+        <div class="booking-grid">
+          <div class="bk-cell"><div class="bk-label">Order #</div><div class="bk-val teal">RFAPNBE</div></div>
+          <div class="bk-cell"><div class="bk-label">Date & Time</div><div class="bk-val">Jul 1 · 2:30 PM start</div></div>
+          <div class="bk-cell"><div class="bk-label">Guests</div><div class="bk-val">5 Participants</div></div>
+          <div class="bk-cell"><div class="bk-label">Tour Total</div><div class="bk-val">$585.92 (fully paid)</div></div>
+          <div class="bk-cell"><div class="bk-label">Glacier Park Fee ⚠️</div><div class="bk-val warn">$55/adult × 5 = $275 extra</div></div>
+          <div class="bk-cell"><div class="bk-label">Ages</div><div class="bk-val">10–72 · Shoe US Kid 2 – M 15</div></div>
+          <div class="bk-cell"><div class="bk-label">Contact</div><div class="bk-val"><a href="tel:19077455753" class="map-btn map-btn-phone" style="display:inline-flex;margin-top:2px">📞 907-745-5753</a></div></div>
+          <div class="bk-cell"><div class="bk-label">Operator</div><div class="bk-val">NOVA Alaska Guides</div></div>
+        </div>
+      </div>
+      <div class="section-label" style="margin-top:8px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🧊 NOVA Hicks Creek Check-in Office</div><div class="addr-value">38100 W. Glenn Highway, Glacier View, AK 99674<br><small style="color:var(--muted)">Left at Trailhead Rd at Mile 96.5 Hicks Creek Bridge, then left under the bridge to NOVA office</small></div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=38100+W+Glenn+Highway+Glacier+View+AK+99674" target="_blank">📍 Google Maps</a><button class="copy-btn" onclick="copyAddr(this,'38100 W. Glenn Highway, Glacier View, AK 99674')">📋 Copy</button></div></div>
+        <div class="addr-card"><div class="addr-label">🏠 Wasilla Airbnb (Tonight)</div><div class="addr-value">901 South Serrano Drive, Wasilla, AK 99654</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=901+South+Serrano+Drive+Wasilla+AK+99654" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=901+South+Serrano+Drive+Wasilla+AK+99654" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'901 South Serrano Drive, Wasilla, AK 99654')">📋 Copy</button></div></div>
+      </div>
+    </div>
+
+    <!-- JUL 2 -->
+    <div class="day-card" id="day2">
+      <div class="day-head"><div class="day-num">2</div><div class="day-meta"><div class="day-date">Thursday · July 2</div><div class="day-title">Kenai Fjords — Bear Glacier Iceberg Kayaking</div><div class="day-tags"><span class="tag tag-amber">🎫 Booked</span><span class="tag tag-teal">🛶 Kayaking</span><span class="tag tag-white">🧊 Icebergs · 5 Hrs</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">9:30 AM</div></div><div class="depart-divider"></div><div class="depart-note">Seward is ~2.5 hrs from Wasilla · Arrive 12:45 PM · Allow 15 min for parking in Seward</div></div>
+      <div class="inline-warn">⚠️ <div><b>Action Required:</b> Send full <b>names &amp; weights</b> of all 5 guests to Liquid Adventures: <a href="tel:9072245569">907-224-5569</a></div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:30 AM</div><div class="tl-body"><div class="tl-title">🚗 Depart Wasilla for Seward</div><div class="tl-desc">South → Anchorage → Seward Hwy. One of the most scenic drives in North America. Watch for beluga whales in Turnagain Arm!</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-body"><div class="tl-title">🅿️ Park at South Harbor Lot, Seward ($10/day)</div><div class="tl-desc">Half block from Liquid Adventures. NOT on 2nd Ave / Van Buren / Firebrand BBQ lot.</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:45 PM</div><div class="tl-body"><div class="tl-title">📍 Arrive Liquid Adventures</div><div class="tl-desc">1013 3rd Ave, Seward, AK 99664 · Check in, get gear fitted</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:00 PM</div><div class="tl-body"><div class="tl-title">🛶 Bear Glacier Iceberg Kayaking Begins</div><div class="tl-desc">5 guests · 5 hours · Paddle among calved icebergs from Bear Glacier in Kenai Fjords NP</div></div></div>
+        <div class="tl-item"><div class="tl-time">6:00 PM</div><div class="tl-body"><div class="tl-title">🍽️ Dinner in Seward</div><div class="tl-desc">Seward Brewing Company or Ray's Waterfront for fresh seafood</div></div></div>
+        <div class="tl-item"><div class="tl-time">7:00 PM</div><div class="tl-body"><div class="tl-title">🚗 Drive back to Wasilla (~2.5 hrs)</div><div class="tl-desc">Arrive Wasilla ~9:30 PM</div></div></div>
+      </div>
+      <div class="section-label">Booking Confirmation</div>
+      <div class="booking-card">
+        <div class="booking-head"><span class="booking-head-title">Liquid Adventures · Bear Glacier Kayaking</span><span class="booking-ref">Confirmed ✓</span></div>
+        <div class="booking-grid">
+          <div class="bk-cell"><div class="bk-label">Tour</div><div class="bk-val">Heli/Jet Bear Glacier Iceberg Kayaking</div></div>
+          <div class="bk-cell"><div class="bk-label">Date & Time</div><div class="bk-val">Jul 2 · 1:00 PM – 6:00 PM</div></div>
+          <div class="bk-cell"><div class="bk-label">Arrive By</div><div class="bk-val teal">12:45 PM sharp</div></div>
+          <div class="bk-cell"><div class="bk-label">Guests</div><div class="bk-val">5 People</div></div>
+          <div class="bk-cell"><div class="bk-label">Action ⚠️</div><div class="bk-val warn">Send names & weights!</div></div>
+          <div class="bk-cell"><div class="bk-label">Contact</div><div class="bk-val"><a href="tel:9072245569" class="map-btn map-btn-phone" style="display:inline-flex;margin-top:2px">📞 907-224-5569</a></div></div>
+        </div>
+      </div>
+      <div class="section-label" style="margin-top:8px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🛶 Liquid Adventures — Meeting Point</div><div class="addr-value">1013 3rd Ave, Seward, AK 99664</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=1013+3rd+Ave+Seward+AK+99664" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=1013+3rd+Ave+Seward+AK+99664" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'1013 3rd Ave, Seward, AK 99664')">📋 Copy</button></div></div>
+        <div class="addr-card" style="border-left-color:#d97706"><div class="addr-label">🅿️ South Harbor Parking, Seward ($10/day)</div><div class="addr-value">Half a block from Liquid Adventures · NOT on 2nd Ave, Van Buren, or Firebrand BBQ lot</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.app.goo.gl/WJHzzweE5UVCLRjW7" target="_blank">📍 Parking Pin (Google Maps)</a><a class="map-btn map-btn-p" href="https://maps.app.goo.gl/M6CDMbbAqvtwXKf36" target="_blank">📍 Alt Parking Pin</a></div></div>
+      </div>
+    </div>
+
+    <!-- JUL 3 -->
+    <div class="day-card" id="day3">
+      <div class="day-head"><div class="day-num">3</div><div class="day-meta"><div class="day-date">Friday · July 3</div><div class="day-title">Hatcher Pass — Reed Lakes + Independence Mine</div><div class="day-tags"><span class="tag tag-teal">🥾 Hiking</span><span class="tag tag-white">📸 Scenic</span><span class="tag tag-white">Near Wasilla</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Leave by</div><div class="depart-time">8:30 AM</div></div><div class="depart-divider"></div><div class="depart-note">Hatcher Pass is ~1 hr from Wasilla via Fishhook Rd · Go early for best light</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">8:30 AM</div><div class="tl-body"><div class="tl-title">🚗 Drive to Hatcher Pass</div><div class="tl-desc">~1 hr via Fishhook Rd from Wasilla · Jaw-dropping alpine scenery</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:30 AM</div><div class="tl-body"><div class="tl-title">🥾 Reed Lakes Trail</div><div class="tl-desc">Most beautiful hike near Wasilla. Lower Reed Lake = 3.4 mi RT with stunning alpine lake and mountain reflections. Upper lake adds 1.5 mi. July wildflowers are spectacular.</div></div></div>
+        <div class="tl-item"><div class="tl-time">11:30 AM</div><div class="tl-body"><div class="tl-title">🏛️ Independence Mine State Historical Park</div><div class="tl-desc">Gold rush mine ruins in an alpine bowl at Hatcher Pass. Self-guided tour, $5 entry.</div></div></div>
+        <div class="tl-item"><div class="tl-time">1:30 PM</div><div class="tl-body"><div class="tl-title">🍽️ Lunch in Palmer (~30 min)</div><div class="tl-desc">Vagabond Blues café or Rustic Goat restaurant</div></div></div>
+        <div class="tl-item"><div class="tl-time">3:00 PM</div><div class="tl-body"><div class="tl-title">🌊 Knik Glacier Viewpoint (Optional)</div><div class="tl-desc">Drive out Old Knik Rd from Palmer. Turquoise glacial lake. Free.</div></div></div>
+        <div class="tl-item"><div class="tl-time">5:00 PM</div><div class="tl-body"><div class="tl-title">⛰️ Bodenburg Butte (Optional)</div><div class="tl-desc">Short steep 2-mile loop near Palmer. Dramatic Matanuska Valley panorama. ~1.5 hrs.</div></div></div>
+      </div>
+      <div class="section-label">Suggested Spots</div>
+      <div class="suggest-grid" style="margin-top:4px">
+        <div class="suggest-item"><div class="suggest-name">🏔️ Reed Lakes Trail</div><div class="suggest-detail">Best hike near Wasilla. Alpine lakes with mirror reflections. Lower lake 3.4 mi RT. Easy-moderate.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🪨 Independence Mine</div><div class="suggest-detail">Historic gold mine in an alpine bowl at Hatcher Pass. Stunning ruins + views. $5 entry.</div></div>
+        <div class="suggest-item"><div class="suggest-name">⛰️ Bodenburg Butte</div><div class="suggest-detail">Short steep climb near Palmer with dramatic valley panorama. ~1.5 hr loop.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🧊 Knik Glacier</div><div class="suggest-detail">Accessible glacier with turquoise lake. Drive up Old Knik Rd from Palmer. Free.</div></div>
+      </div>
+      <div class="section-label" style="margin-top:4px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🥾 Reed Lakes Trailhead (Hatcher Pass)</div><div class="addr-value">Reed Lakes Trailhead, Fishhook Road, Hatcher Pass, AK (near Mile 16)</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Reed+Lakes+Trailhead+Hatcher+Pass+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Reed+Lakes+Trailhead+Hatcher+Pass+AK" target="_blank">🍎 Apple Maps</a></div></div>
+        <div class="addr-card"><div class="addr-label">🏛️ Independence Mine State Historical Park</div><div class="addr-value">Mile 17.5 Fishhook Road, Palmer, AK 99645</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Independence+Mine+State+Historical+Park+Palmer+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Independence+Mine+State+Historical+Park+Palmer+AK" target="_blank">🍎 Apple Maps</a></div></div>
+      </div>
+    </div>
+
+    <!-- JUL 4 -->
+    <div class="day-card" id="day4">
+      <div class="day-head"><div class="day-num">4</div><div class="day-meta"><div class="day-date">Saturday · July 4 — Independence Day 🎆</div><div class="day-title">Buffer Day — Anchorage + Late Fireworks</div><div class="day-tags"><span class="tag tag-amber">🎆 4th of July</span><span class="tag tag-teal">🥾 Hiking Options</span><span class="tag tag-white">Flexible</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Flexible</div><div class="depart-time">9:00 AM</div></div><div class="depart-divider"></div><div class="depart-note">Anchorage is only 45 min from Wasilla · Fireworks go off ~11:30 PM (barely gets dark!)</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">9:00 AM</div><div class="tl-body"><div class="tl-title">🥾 OPTION A: Flattop Mountain (Anchorage)</div><div class="tl-desc">Most popular hike in Anchorage. 3.4 mi RT, moderate. Summit views of Cook Inlet and Denali. Glen Alps Trailhead.</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:00 AM</div><div class="tl-body"><div class="tl-title">🌊 OPTION B: Tony Knowles Coastal Trail</div><div class="tl-desc">Iconic 11-mile paved trail along Anchorage coastline. Flat, easy. Rent bikes or walk. Stunning Cook Inlet views.</div></div></div>
+        <div class="tl-item"><div class="tl-time">9:00 AM</div><div class="tl-body"><div class="tl-title">💧 OPTION C: Thunderbird Falls (Eagle River)</div><div class="tl-desc">Easy 2-mile forest walk to a spectacular 200-ft waterfall. Great rest-day hike, 30 min from Wasilla. Free.</div></div></div>
+        <div class="tl-item"><div class="tl-time">12:00 PM</div><div class="tl-body"><div class="tl-title">🏙️ Downtown Anchorage</div><div class="tl-desc">Saturday Farmers Market · Alaska Native Heritage Center · 4th of July parade on 4th Ave</div></div></div>
+        <div class="tl-item"><div class="tl-time">6:00 PM</div><div class="tl-body"><div class="tl-title">🍽️ Dinner in Anchorage</div><div class="tl-desc">Glacier Brewhouse or Humpy's Great Alaskan Alehouse</div></div></div>
+        <div class="tl-item"><div class="tl-time">~11:30 PM</div><div class="tl-body"><div class="tl-title">🎆 Fireworks! (barely gets dark this far north)</div><div class="tl-desc">Anchorage fireworks when the sky finally dims — worth the late night!</div></div></div>
+      </div>
+      <div class="section-label">Suggested Spots</div>
+      <div class="suggest-grid" style="margin-top:4px">
+        <div class="suggest-item"><div class="suggest-name">🥾 Flattop Mountain</div><div class="suggest-detail">Anchorage's most popular peak. 3.4 mi RT. Summit views of Cook Inlet & Denali. Moderate.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🌊 Tony Knowles Trail</div><div class="suggest-detail">Flat coastal 11-mile trail. Walk or rent bikes. Beautiful Cook Inlet and mountain views. Easy.</div></div>
+        <div class="suggest-item"><div class="suggest-name">💧 Thunderbird Falls</div><div class="suggest-detail">Easy 2-mile forest trail to a 200-ft waterfall near Eagle River. Free. 30 min from Wasilla.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🦅 Alaska Native Heritage</div><div class="suggest-detail">Living museum with village sites, traditional dance, indigenous art. ~$20/person.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🏞️ Eklutna Lake</div><div class="suggest-detail">Turquoise glacial lake 30 min from Wasilla. Rent bikes or kayaks. Breathtaking color.</div></div>
+        <div class="suggest-item"><div class="suggest-name">🌾 Saturday Market</div><div class="suggest-detail">Anchorage farmers market — local crafts, smoked salmon, food trucks. Great for gifts.</div></div>
+      </div>
+      <div class="section-label" style="margin-top:4px">Addresses</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">🥾 Flattop Mountain Trailhead (Glen Alps)</div><div class="addr-value">Glen Alps Trailhead, Anchorage, AK 99516 · $5 parking</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Glen+Alps+Trailhead+Anchorage+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Glen+Alps+Trailhead+Anchorage+AK" target="_blank">🍎 Apple Maps</a></div></div>
+        <div class="addr-card"><div class="addr-label">💧 Thunderbird Falls Trailhead</div><div class="addr-value">Thunderbird Falls, Eagle River, AK 99577</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Thunderbird+Falls+Trailhead+Eagle+River+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Thunderbird+Falls+Eagle+River+AK" target="_blank">🍎 Apple Maps</a></div></div>
+      </div>
+    </div>
+
+    <!-- JUL 5 -->
+    <div class="day-card" id="day5">
+      <div class="day-head"><div class="day-num">5</div><div class="day-meta"><div class="day-date">Sunday · July 5</div><div class="day-title">Checkout → Fly Home from Anchorage (ANC)</div><div class="day-tags"><span class="tag tag-teal">✈️ Departure</span><span class="tag tag-white">Checkout Wasilla</span></div></div></div>
+      <div class="depart-banner"><div class="depart-time-box"><div class="depart-label">Drive</div><div class="depart-time">~45 min</div></div><div class="depart-divider"></div><div class="depart-note">Wasilla → Anchorage Airport (ANC) · Allow 2 hrs before domestic · 3 hrs before international</div></div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-time">Morning</div><div class="tl-body"><div class="tl-title">🧳 Checkout Wasilla Airbnb</div><div class="tl-desc">901 South Serrano Drive, Wasilla, AK 99654</div></div></div>
+        <div class="tl-item"><div class="tl-time">TBD</div><div class="tl-body"><div class="tl-title">🚗 Drive to Anchorage Airport (ANC)</div><div class="tl-desc">Ted Stevens Anchorage International Airport · ~45 min · Allow time for rental car return</div></div></div>
+        <div class="tl-item"><div class="tl-time">En Route</div><div class="tl-body"><div class="tl-title">🐟 Last Alaska souvenir stop</div><div class="tl-desc">10th & M Seafoods or New Sagaya City Market in Anchorage for vacuum-packed smoked salmon</div></div></div>
+      </div>
+      <div class="section-label">Address</div>
+      <div class="addr-section">
+        <div class="addr-card"><div class="addr-label">✈️ Ted Stevens Anchorage International Airport (ANC)</div><div class="addr-value">5000 W International Airport Rd, Anchorage, AK 99502</div><div class="map-btns"><a class="map-btn map-btn-g" href="https://maps.google.com/?q=Ted+Stevens+Anchorage+International+Airport+AK" target="_blank">📍 Google Maps</a><a class="map-btn map-btn-a" href="https://maps.apple.com/?q=Ted+Stevens+Anchorage+International+Airport+AK" target="_blank">🍎 Apple Maps</a><button class="copy-btn" onclick="copyAddr(this,'5000 W International Airport Rd, Anchorage, AK 99502')">📋 Copy</button></div></div>
+      </div>
+    </div>
+
+    <!-- REMINDERS -->
+    <div class="reminder-card" id="reminders">
+      <div class="reminder-head"><h3>Before You Go — Reminders</h3></div>
+      <div class="reminder-grid">
+        <div class="reminder-group"><h4>💳 Money & Fees</h4><ul>
+          <li>Alaska Ocean Pros balance: <b>$1,531.47 DUE ASAP</b></li>
+          <li>Matanuska Glacier Park: $55/adult × 5 = <b>$275 at gate</b></li>
+          <li>Denali NPS entrance: $15/person at depot</li>
+          <li>Homer Harbor parking: $10/day</li>
+          <li>Seward South Harbor parking: $10/day</li>
+          <li>Glen Alps / Flattop parking: $5/day</li>
+        </ul></div>
+        <div class="reminder-group"><h4>📋 Action Items</h4><ul>
+          <li>Send names & weights to Liquid Adventures: <b>907-224-5569</b></li>
+          <li>Pay Alaska Ocean Pros balance immediately</li>
+          <li>Confirm Denali bus at reservedenali.com 2 days before</li>
+          <li>Sign NOVA + Glacier Park liability waivers Jul 1</li>
+          <li>Arrive 20 min early at Denali Bus Depot Jun 27</li>
+        </ul></div>
+        <div class="reminder-group"><h4>🧊 Matanuska Glacier Gear</h4><ul>
+          <li>Long pants — no shorts allowed on glacier</li>
+          <li>Ankle-height hiking boots (loaners available)</li>
+          <li>Rain gear — even if it looks sunny!</li>
+          <li>Light gloves + warm hat</li>
+          <li>Sunglasses + SPF sunscreen + lip balm</li>
+          <li>Small backpack, snacks, water bottle</li>
+          <li>Synthetic/wool only — no cotton</li>
+        </ul></div>
+        <div class="reminder-group"><h4>🐻 Bear Viewing Gear</h4><ul>
+          <li>Warm layers — Cook Inlet is cold from the boat</li>
+          <li>Waterproof footwear (calf-high ideal)</li>
+          <li>Food and drinks for 8 hrs on water</li>
+          <li>Camera with zoom lens for bear shots</li>
+          <li>Gratuity not included — bring cash/card</li>
+          <li>Motion sickness meds if needed</li>
+        </ul></div>
+        <div class="reminder-group"><h4>🛶 Kayaking Notes</h4><ul>
+          <li>Dry suits provided by Liquid Adventures</li>
+          <li>GoPro / waterproof camera highly recommended</li>
+          <li>Sunscreen — glacier glare is intense</li>
+          <li>Arrive 12:45 PM — 15 min before 1 PM start</li>
+          <li>Confirm names & weights sent before trip</li>
+        </ul></div>
+        <div class="reminder-group"><h4>🚗 Drive Notes</h4><ul>
+          <li>Glenn Hwy (Jul 1): construction & RV delays — leave early!</li>
+          <li>Seward Hwy (Jul 2): most scenic drive in the US</li>
+          <li>Watch for beluga whales in Turnagain Arm on Jul 2</li>
+          <li>Midnight sun all trip — bring blackout sleep masks</li>
+          <li>Alaska roads: always allow extra buffer time</li>
+        </ul></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <div class="f-title">Wild Alaska 2026</div>
+  <p>June 26 – July 5 · 5 Travelers · SEA → FAI → ANC</p>
+  <p style="margin-top:4px;opacity:.6;font-size:11px">Fairbanks · Denali · Sterling · Homer · Lake Clark · Matanuska · Wasilla · Seward · Anchorage</p>
+</footer>
+
+<script>
+const sections=['day26','day27','day28','day29','day30','day1','day2','day3','day4','day5','reminders'];
+function setActive(id){
+  sections.forEach(s=>document.getElementById('nav-'+s)?.classList.remove('active'));
+  const el=document.getElementById('nav-'+id);
+  if(el){el.classList.add('active');el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});}
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)setActive(e.target.id);});
+},{rootMargin:'-20% 0px -60% 0px',threshold:0});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+function goTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function copyAddr(btn,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.classList.add('copied');btn.textContent='✓ Copied!';
+    setTimeout(()=>{btn.classList.remove('copied');btn.textContent='📋 Copy';},2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    btn.classList.add('copied');btn.textContent='✓ Copied!';
+    setTimeout(()=>{btn.classList.remove('copied');btn.textContent='📋 Copy';},2000);
+  });
+}
+</script>
+</body>
+</html>
